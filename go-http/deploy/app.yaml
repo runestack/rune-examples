@@ -1,4 +1,4 @@
-# A stateless Go HTTP service. Apply with:  rune cast deploy/app.yaml
+# A stateless Go HTTP service. Apply with:  rune cast deploy/app.yaml -n demo
 ---
 service:
   name: go-hello

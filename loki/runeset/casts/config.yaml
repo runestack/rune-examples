@@ -1,6 +1,5 @@
 configmap:
   name: loki-config
-  namespace: observability
   data:
     # Mounted at /etc/loki/local-config.yaml — the path the image's default
     # command already reads, so no command override is needed.

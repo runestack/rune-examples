@@ -1,5 +1,5 @@
 # A stateless Express service with config injected from a configmap.
-# Apply with:  rune cast deploy/app.yaml
+# Apply with:  rune cast deploy/app.yaml -n demo
 ---
 configmap:
   name: node-hello-settings
