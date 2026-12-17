@@ -7,7 +7,7 @@ This is the "run the backend ON Rune" path — Loki deploys as an ordinary Rune 
 ## Install
 
 ```sh
-rune cast ./runeset --release loki --create-namespace
+rune cast ./runeset --release loki -n observability --create-namespace
 ```
 
 What you get:
@@ -58,12 +58,15 @@ loki:
 ```
 
 ```sh
-rune cast ./runeset --release loki -f s3.values.yaml
+rune cast ./runeset --release loki -n observability -f s3.values.yaml
 ```
 
 The value is a single-line YAML flow mapping because it's injected into the config block verbatim — Loki reads it exactly as if you'd written the nested `common.storage.s3` section by hand. For MinIO or other path-style endpoints set `s3forcepathstyle: true` and use the full `http://minio.example:9000` endpoint.
 
 The volume still backs the compactor working directory and WAL, so keep it even in S3 mode (it can be small).
+
+> The keys in `loki.storage` land in a configmap, in plain text. For production,
+> prefer keys scoped to the one bucket.
 
 ## Day two
 

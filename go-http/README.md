@@ -24,7 +24,8 @@ docker build -t go-hello:dev ./app
 
 ```sh
 rune lint deploy/app.yaml
-rune cast deploy/app.yaml
+rune create namespace demo        # "already exists" is fine
+rune cast deploy/app.yaml -n demo --release go-hello
 rune get services -n demo
 ```
 
@@ -39,10 +40,10 @@ curl http://go-hello.local/api/hello
 # Run it a few times — the instance hostname alternates across the 2 replicas.
 ```
 
-In dev mode the ingress binds `:8080`, so use `http://go-hello.local:8080`.
+The ingress runs only on an [edge node](https://docs.runestack.io/guides/expose-service). In dev mode it binds `:8080`, so use `http://go-hello.local:8080`.
 
 ## 4. Tear down
 
 ```sh
-rune delete -f deploy/app.yaml
+rune release delete go-hello -n demo --yes
 ```

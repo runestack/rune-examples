@@ -1,5 +1,5 @@
 # A stateless Express service with config injected from a configmap.
-# Apply with:  rune cast deploy/app.yaml
+# Apply with:  rune cast deploy/app.yaml -n demo --release node-hello
 ---
 configmap:
   name: node-hello-settings
@@ -11,6 +11,7 @@ service:
   name: node-hello
   namespace: demo
   image: node-hello:dev
+  imagePull: missing   # use the image built here
   scale: 2
   ports:
     - name: http

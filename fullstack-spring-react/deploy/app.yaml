@@ -1,5 +1,5 @@
 # Whole stack as one plain castfile — no templating, no values.
-# Apply with:  rune cast deploy/app.yaml
+# Apply with:  rune cast deploy/app.yaml -n demo --release notes
 # For the templated/packaged version of the same stack, see ../runeset.
 ---
 secret:
@@ -8,7 +8,7 @@ secret:
   type: static
   data:
     username: notes
-    password: change-me-please
+    password: change-me-please   # demo only
 ---
 service:
   name: postgres
@@ -30,6 +30,8 @@ service:
   volumes:
     - name: pgdata
       mountPath: /var/lib/postgresql/data
+      fsUser: 70        # the image's postgres user
+      fsGroup: 70
       claimTemplate:
         size: 5Gi
         accessMode: ReadWriteOnce
@@ -44,6 +46,7 @@ service:
   name: api
   namespace: demo
   image: notes-api:dev
+  imagePull: missing   # use the image built here
   scale: 2
   ports:
     - name: http
@@ -75,6 +78,7 @@ service:
   name: web
   namespace: demo
   image: notes-web:dev
+  imagePull: missing   # use the image built here
   scale: 1
   ports:
     - name: http

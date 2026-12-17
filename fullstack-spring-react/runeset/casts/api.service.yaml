@@ -2,6 +2,7 @@ service:
   name: api
   namespace: demo
   image: "{{ values:api.image }}:{{ values:api.tag }}"
+  imagePull: missing   # use the image built here
   scale: {{ values:api.replicas | default: 2 }}
   ports:
     - name: http

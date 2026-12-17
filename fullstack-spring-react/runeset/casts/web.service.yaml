@@ -2,6 +2,7 @@ service:
   name: web
   namespace: demo
   image: "{{ values:web.image }}:{{ values:web.tag }}"
+  imagePull: missing   # use the image built here
   scale: 1
   ports:
     - name: http
