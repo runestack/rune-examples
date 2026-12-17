@@ -1,6 +1,5 @@
 service:
   name: clickhouse
-  namespace: observability
   image: {{ values:clickhouse.image }}
   scale: 1
   ports:

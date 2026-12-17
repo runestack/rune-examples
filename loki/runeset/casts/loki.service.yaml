@@ -1,6 +1,5 @@
 service:
   name: loki
-  namespace: observability
   image: {{ values:loki.image }}
   scale: 1
   ports:
