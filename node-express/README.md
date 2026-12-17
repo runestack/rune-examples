@@ -24,7 +24,8 @@ docker build -t node-hello:dev ./app
 
 ```sh
 rune lint deploy/app.yaml
-rune cast deploy/app.yaml -n demo
+rune create namespace demo        # "already exists" is fine
+rune cast deploy/app.yaml -n demo --release node-hello
 rune get services -n demo
 ```
 
@@ -37,7 +38,8 @@ curl http://node-hello.local/api/hello
 # {"message":"hello from node on rune","instance":"f6e5d4c3b2a1"}
 ```
 
-In dev mode the ingress binds `:8080`, so use `http://node-hello.local:8080`.
+The ingress runs only on an [edge node](https://docs.runestack.io/guides/expose-service). With `--dev-mode`
+it can't reach this service on port 3000.
 
 ## 4. Change config without rebuilding
 
@@ -52,5 +54,5 @@ curl http://node-hello.local/api/hello
 ## 5. Tear down
 
 ```sh
-rune delete -f deploy/app.yaml
+rune release delete node-hello -n demo --yes
 ```

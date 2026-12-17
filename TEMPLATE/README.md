@@ -23,7 +23,8 @@ docker build -t <name>:dev ./app
 
 ```sh
 rune lint deploy/app.yaml
-rune cast deploy/app.yaml -n demo
+rune create namespace demo        # "already exists" is fine
+rune cast deploy/app.yaml -n demo --release <name>
 ```
 
 ## 3. Verify
@@ -38,5 +39,5 @@ curl http://<host>.local/<endpoint>
 ## 4. Tear down
 
 ```sh
-rune delete -f deploy/app.yaml
+rune release delete <name> -n demo --yes
 ```

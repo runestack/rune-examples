@@ -20,7 +20,7 @@ What it demonstrates: multi-service deployment, service discovery over `*.rune` 
 
 ## Prerequisites
 
-- A running `runed` and a configured `rune` CLI ([quick start](https://docs.runestack.io/start/quick-start)). For a laptop, start the server with `--dev-mode`.
+- A running `runed` and a configured `rune` CLI ([quick start](https://docs.runestack.io/start/quick-start)) on a Linux server, without `--dev-mode`: in dev mode a container can't reach another service, so the API wouldn't find Postgres.
 - Docker (the images are built locally; no registry needed on a single node).
 
 ## 1. Build the images
@@ -36,7 +36,8 @@ Plain castfile:
 
 ```sh
 rune lint deploy/app.yaml
-rune cast deploy/app.yaml -n demo
+rune create namespace demo        # "already exists" is fine
+rune cast deploy/app.yaml -n demo --release notes
 ```
 
 Or as a runeset release (templated images/replicas/host, upgradeable, rollback-able):
@@ -75,7 +76,7 @@ curl -X POST http://notes.local/api/notes \
 open http://notes.local        # the React app
 ```
 
-In dev mode the ingress binds `:8080` instead of `:80`, so use `http://notes.local:8080`.
+The ingress runs only on an [edge node](https://docs.runestack.io/guides/expose-service).
 
 ## 5. Poke around
 
@@ -89,10 +90,12 @@ rune volume list -n demo                 # pgdata-postgres-0 survives restarts
 ## 6. Tear down
 
 ```sh
-rune release delete notes --yes          # runeset install
-# or, for the castfile install:
-rune delete -f deploy/app.yaml
+rune release delete notes -n demo --yes
 ```
+
+The database files stay in `/var/lib/rune/volumes/demo/`, although
+`rune volume list` is then empty. A later cast picks them up again, with the
+password they were created with.
 
 ## Local development (no Rune)
 
