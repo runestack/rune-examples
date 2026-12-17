@@ -65,6 +65,9 @@ The value is a single-line YAML flow mapping because it's injected into the conf
 
 The volume still backs the compactor working directory and WAL, so keep it even in S3 mode (it can be small).
 
+> The keys in `loki.storage` land in a configmap, in plain text. For production,
+> prefer keys scoped to the one bucket.
+
 ## Day two
 
 ```sh

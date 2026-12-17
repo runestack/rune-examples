@@ -8,7 +8,7 @@ secret:
   type: static
   data:
     username: notes
-    password: change-me-please
+    password: change-me-please   # demo only
 ---
 service:
   name: postgres

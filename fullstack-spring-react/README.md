@@ -44,9 +44,14 @@ Or as a runeset release (templated images/replicas/host, upgradeable, rollback-a
 
 ```sh
 rune cast ./runeset --render                  # inspect what will be created
+# Make a password once and keep it: Postgres only takes it on its first start.
+[ -f db-password ] || (umask 077; openssl rand -hex 16 > db-password)
 rune cast ./runeset --release notes -n demo \
-  --set postgres.password=$(openssl rand -hex 16)
+  --set postgres.password=$(cat db-password)
 ```
+
+If you already cast `app.yaml`, pass its password (`change-me-please`) instead, or
+[start empty](#6-tear-down).
 
 ## 3. Watch it come up
 
@@ -95,7 +100,9 @@ rune release delete notes -n demo --yes
 
 The database files stay in `/var/lib/rune/volumes/demo/`, although
 `rune volume list` is then empty. A later cast picks them up again, with the
-password they were created with.
+password they were created with. Use the same password
+again, or delete `/var/lib/rune/volumes/demo/pgdata-postgres-0` to start empty.
+That erases the notes.
 
 ## Local development (no Rune)
 
