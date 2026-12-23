@@ -1,9 +1,10 @@
-# Replace <name>, <port>, and the probe path, then: rune cast deploy/app.yaml -n demo
+# Replace <name>, <port>, and the probe path, then: rune cast deploy/app.yaml -n demo --release <name>
 ---
 service:
   name: <name>
   namespace: demo
   image: <name>:dev
+  imagePull: missing   # use the image built here
   scale: 1
   ports:
     - name: http

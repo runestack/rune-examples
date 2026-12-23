@@ -8,3 +8,6 @@ target/
 .DS_Store
 .idea/
 .vscode/
+
+# The database password a README has you generate
+db-password

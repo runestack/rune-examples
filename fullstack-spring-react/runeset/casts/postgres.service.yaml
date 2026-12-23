@@ -18,6 +18,8 @@ service:
   volumes:
     - name: pgdata
       mountPath: /var/lib/postgresql/data
+      fsUser: 70        # the image's postgres user
+      fsGroup: 70
       claimTemplate:
         size: {{ values:postgres.volumeSize }}
         accessMode: ReadWriteOnce

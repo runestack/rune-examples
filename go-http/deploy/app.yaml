@@ -1,9 +1,10 @@
-# A stateless Go HTTP service. Apply with:  rune cast deploy/app.yaml -n demo
+# A stateless Go HTTP service. Apply with:  rune cast deploy/app.yaml -n demo --release go-hello
 ---
 service:
   name: go-hello
   namespace: demo
   image: go-hello:dev
+  imagePull: missing   # use the image built here
   scale: 2
   ports:
     - name: http
