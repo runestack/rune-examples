@@ -1,4 +1,4 @@
-# Replace <name>, <port>, and the probe path, then: rune cast deploy/app.yaml
+# Replace <name>, <port>, and the probe path, then: rune cast deploy/app.yaml -n demo
 ---
 service:
   name: <name>

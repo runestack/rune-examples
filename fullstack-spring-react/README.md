@@ -36,14 +36,14 @@ Plain castfile:
 
 ```sh
 rune lint deploy/app.yaml
-rune cast deploy/app.yaml
+rune cast deploy/app.yaml -n demo
 ```
 
 Or as a runeset release (templated images/replicas/host, upgradeable, rollback-able):
 
 ```sh
 rune cast ./runeset --render                  # inspect what will be created
-rune cast ./runeset --release notes \
+rune cast ./runeset --release notes -n demo \
   --set postgres.password=$(openssl rand -hex 16)
 ```
 

@@ -23,7 +23,7 @@ docker build -t <name>:dev ./app
 
 ```sh
 rune lint deploy/app.yaml
-rune cast deploy/app.yaml
+rune cast deploy/app.yaml -n demo
 ```
 
 ## 3. Verify

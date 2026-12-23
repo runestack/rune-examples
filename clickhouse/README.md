@@ -7,7 +7,7 @@ This is the "run the backend ON Rune" path — ClickHouse deploys as an ordinary
 ## Install
 
 ```sh
-rune cast ./runeset \
+rune cast ./runeset -n observability \
   --release clickhouse \
   --create-namespace \
   --set clickhouse.password=$CLICKHOUSE_PASSWORD
@@ -99,7 +99,7 @@ The same XML, readable (what ClickHouse actually sees in `config.d/extra.xml`):
 Apply it via a values file (keeps the XML out of your shell history):
 
 ```sh
-rune cast ./runeset --release clickhouse -f s3.values.yaml \
+rune cast ./runeset --release clickhouse -n observability -f s3.values.yaml \
   --set clickhouse.password=$CLICKHOUSE_PASSWORD
 ```
 

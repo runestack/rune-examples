@@ -1,5 +1,5 @@
 # Whole stack as one plain castfile — no templating, no values.
-# Apply with:  rune cast deploy/app.yaml
+# Apply with:  rune cast deploy/app.yaml -n demo
 # For the templated/packaged version of the same stack, see ../runeset.
 ---
 secret:

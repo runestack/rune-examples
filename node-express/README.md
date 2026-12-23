@@ -24,7 +24,7 @@ docker build -t node-hello:dev ./app
 
 ```sh
 rune lint deploy/app.yaml
-rune cast deploy/app.yaml
+rune cast deploy/app.yaml -n demo
 rune get services -n demo
 ```
 
